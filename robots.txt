@@ -1,0 +1,4 @@
+# Robin CyberLab - entorno educativo de simulación.
+# No se desea indexación: el sitio es material de capacitación interno.
+User-agent: *
+Disallow: /

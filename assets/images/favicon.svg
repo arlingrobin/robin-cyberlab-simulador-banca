@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="faviconTitle faviconDesc">
+  <title id="faviconTitle">Robin CyberLab</title>
+  <desc id="faviconDesc">Escudo azul con borde verde lima y la silueta de un petirrojo.</desc>
+
+  <defs>
+    <linearGradient id="faviconBird" x1="24" y1="20" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a3cf4f"/>
+      <stop offset="1" stop-color="#739d25"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#021f6e"/>
+  <path d="M32 10 51 16.8v13.4c0 11.2-7.8 19.4-19 24.3-11.2-4.9-19-13.1-19-24.3V16.8L32 10Z"
+        fill="#062b82" stroke="#8ebb37" stroke-width="3" stroke-linejoin="round"/>
+
+  <path d="M25 39.5c-3.8 1.2-6.6 3.8-8 7 3-.3 5.8-1.3 8-3Z" fill="#739d25"/>
+  <ellipse cx="31.5" cy="36" rx="7.6" ry="9" transform="rotate(-10 31.5 36)" fill="url(#faviconBird)"/>
+  <circle cx="36.5" cy="26.5" r="5.6" fill="url(#faviconBird)"/>
+  <path d="M41.6 25.8 47 27.4l-5.4 1.8Z" fill="#f2b31b"/>
+  <circle cx="38.3" cy="25.4" r="1.8" fill="#ffffff"/>
+  <circle cx="38.7" cy="25.4" r="0.8" fill="#01123c"/>
+  <path d="M28 31.5c-2.9 1.8-3.9 5.9-2.4 9.3 2.7-1.3 4.5-4.1 5-7.3Z" fill="#739d25" fill-opacity=".85"/>
+</svg>

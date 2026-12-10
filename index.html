@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulación educativa de phishing bancario del laboratorio Robin CyberLab de la Cooperativa San Martín de Porres. Entorno de capacitación sin captura de datos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Robin CyberLab | Simulador educativo de banca</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Aviso permanente de simulación. Se mantiene visible durante toda la navegación. -->
+  <div class="sim-ribbon" role="region" aria-label="Aviso permanente de simulación">
+    <div class="container ribbon-inner">
+      <svg class="icon ribbon-icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+      <p class="ribbon-text">
+        <strong>ENTORNO DE SIMULACIÓN</strong>
+        <span class="ribbon-sep" aria-hidden="true">·</span>
+        NO ES EL PORTAL TRANSACCIONAL OFICIAL
+      </p>
+      <a class="ribbon-link" href="#capacitacion">
+        Entender el ejercicio
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <img class="brand-mark" src="assets/images/robin-shield.svg" width="46" height="46" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">ROBIN <b>CYBERLAB</b></span>
+          <span class="brand-sub">Laboratorio de Seguridad de la Información y Ciberseguridad</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <span class="org-name">Cooperativa San Martín de Porres</span>
+        <div class="header-nav">
+          <span class="training-chip"><span class="training-dot" aria-hidden="true"></span>Modo capacitación</span>
+          <button class="icon-text-btn" type="button" data-dialog="ayuda">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-help"></use></svg>
+            Ayuda
+          </button>
+          <button class="icon-text-btn" type="button" data-dialog="contacto">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>
+            Contáctenos
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================ VISTA 1: SIMULADOR ============================ -->
+    <section id="vista-simulacion" class="view view-simulation" data-view="simulacion" aria-labelledby="titulo-simulacion">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              Programa de concientización
+            </p>
+            <h1 id="titulo-simulacion" tabindex="-1">
+              Reconoce el engaño
+              <span class="hl">antes de entregar tus claves.</span>
+            </h1>
+            <p class="lead">
+              Esta es una réplica educativa del acceso a banca en línea. Practica cómo se ve un intento
+              de phishing y aprende a verificar dominios, mensajes y credenciales sin exponer información real.
+            </p>
+
+            <ul class="hero-points">
+              <li>
+                <span class="point-icon"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                Interfaz de demostración: los campos están deshabilitados por diseño.
+              </li>
+              <li>
+                <span class="point-icon"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                No se envía, guarda ni registra ningún dato.
+              </li>
+              <li>
+                <span class="point-icon"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                Al finalizar, recibe una guía práctica de prevención y reporte.
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#acceso">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-monitor"></use></svg>
+                Probar el simulador
+              </a>
+              <a class="btn btn-ghost-light" href="#capacitacion">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg>
+                Ver la capacitación
+              </a>
+            </div>
+
+            <p class="hero-note">
+              Diseño inspirado en la distribución visual de portales bancarios. No utiliza código,
+              credenciales ni mecanismos de autenticación del portal original.
+            </p>
+          </div>
+
+          <!-- Panel central de acceso: todos los controles son ilustrativos. -->
+          <div class="access-panel" id="acceso">
+            <div class="panel-card">
+              <div class="panel-head">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-lock"></use></svg>
+                </span>
+                <div class="panel-title">
+                  <h2>Banca en Línea</h2>
+                  <p>Acceso de demostración</p>
+                </div>
+                <span class="demo-chip">DEMO</span>
+              </div>
+
+              <div class="alert-inline" role="note">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <p><strong>No ingreses datos reales.</strong> Los campos son ilustrativos y están bloqueados.</p>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="etiqueta-usuario">Usuario</span>
+                <!-- Elemento no editable: no es un input y no puede recibir texto. -->
+                <div class="fake-input" role="textbox" aria-disabled="true" aria-labelledby="etiqueta-usuario" aria-describedby="ayuda-campos">
+                  <svg class="icon icon-sm field-icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                  <span class="fake-placeholder">Ingrese su usuario</span>
+                  <span class="field-lock">
+                    <svg class="icon icon-xs" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    Bloqueado
+                  </span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="etiqueta-clave">Contraseña</span>
+                <div class="fake-input" role="textbox" aria-disabled="true" aria-labelledby="etiqueta-clave" aria-describedby="ayuda-campos">
+                  <svg class="icon icon-sm field-icon" aria-hidden="true"><use href="#i-key"></use></svg>
+                  <span class="fake-placeholder fake-dots" aria-label="Contraseña no editable">••••••••••</span>
+                  <span class="field-lock">
+                    <svg class="icon icon-xs" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    Bloqueado
+                  </span>
+                </div>
+              </div>
+
+              <p class="field-help" id="ayuda-campos">
+                Los campos no reciben texto ni abren el teclado del dispositivo.
+              </p>
+
+              <div class="keyboard-head">
+                <span class="keyboard-title">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+                  Teclado virtual ilustrativo
+                </span>
+                <button class="link-btn keyboard-toggle" type="button" id="keyboardToggle" aria-expanded="true" aria-controls="virtualKeyboard">
+                  Ocultar teclado
+                </button>
+              </div>
+
+              <!-- Teclado decorativo: sin botones, sin eventos de teclado y sin captura. -->
+              <div class="keyboard" id="virtualKeyboard" role="img" aria-label="Ilustración de un teclado virtual. No es funcional y no registra pulsaciones.">
+                <div class="key-row" aria-hidden="true">
+                  <span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span>
+                  <span class="key">5</span><span class="key">6</span><span class="key">7</span><span class="key">8</span>
+                  <span class="key">9</span><span class="key">0</span>
+                </div>
+                <div class="key-row" aria-hidden="true">
+                  <span class="key">q</span><span class="key">w</span><span class="key">e</span><span class="key">r</span>
+                  <span class="key">t</span><span class="key">y</span><span class="key">u</span><span class="key">i</span>
+                  <span class="key">o</span><span class="key">p</span>
+                </div>
+                <div class="key-row" aria-hidden="true">
+                  <span class="key">a</span><span class="key">s</span><span class="key">d</span><span class="key">f</span>
+                  <span class="key">g</span><span class="key">h</span><span class="key">j</span><span class="key">k</span>
+                  <span class="key">l</span><span class="key">ñ</span>
+                </div>
+                <div class="key-row" aria-hidden="true">
+                  <span class="key key-shift">Mayús</span><span class="key">z</span><span class="key">x</span>
+                  <span class="key">c</span><span class="key">v</span><span class="key">b</span><span class="key">n</span>
+                  <span class="key">m</span><span class="key">,</span><span class="key">.</span><span class="key">-</span>
+                </div>
+                <div class="key-row" aria-hidden="true">
+                  <span class="key key-space">espacio</span>
+                  <span class="key key-enter">Ingresar</span>
+                </div>
+              </div>
+              <p class="keyboard-note">
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#i-info"></use></svg>
+                Solo representación visual: las teclas no son interactivas ni capturan información.
+              </p>
+
+              <a class="btn btn-primary btn-block" id="demoLogin" href="#capacitacion">
+                Ingresar (demostración)
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <p class="microcopy">
+                Al continuar pasarás a la pantalla educativa. No se realiza ninguna autenticación.
+              </p>
+
+              <div class="panel-divider"><span>Opciones de registro</span></div>
+
+              <div class="register-row">
+                <button class="btn btn-soft" type="button" data-dialog="registro">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>
+                  Registro Persona
+                </button>
+                <button class="btn btn-soft" type="button" data-dialog="registro">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+                  Registro Empresa
+                </button>
+              </div>
+
+              <button class="link-btn security-link" type="button" data-dialog="seguridad">
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+                Leer el aviso de seguridad completo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banda de seguridad -->
+      <section class="security-section" aria-labelledby="titulo-recordatorio">
+        <div class="container">
+          <div class="security-banner">
+            <span class="security-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-shield-check"></use></svg>
+            </span>
+            <div class="security-copy">
+              <p class="security-kicker">Recordatorio de seguridad</p>
+              <h2 id="titulo-recordatorio">La Cooperativa no te pedirá tus claves por correo, llamada o mensaje.</h2>
+              <p>
+                Ninguna entidad legítima solicita contraseñas, códigos de verificación o datos de tarjeta
+                por canales no seguros. Ante la duda, detente y verifica por un canal oficial.
+              </p>
+            </div>
+            <ul class="security-points">
+              <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg>No compartas usuarios ni contraseñas.</li>
+              <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg>Verifica el dominio antes de escribir.</li>
+              <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg>Reporta cualquier solicitud sospechosa.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contenido introductorio -->
+      <section class="learn-section" aria-labelledby="titulo-senales">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line" aria-hidden="true"></span>Tres señales clave</p>
+            <h2 id="titulo-senales">Aprende a mirar lo que casi nadie mira</h2>
+            <p class="section-lead">
+              El phishing no siempre es evidente. Estos tres indicios aparecen una y otra vez en los
+              intentos dirigidos a funcionarios y clientes.
+            </p>
+          </div>
+
+          <div class="learn-grid">
+            <article class="learn-card">
+              <span class="learn-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+              <h3>El mensaje mete prisa</h3>
+              <p>
+                Las amenazas de bloqueo, pérdidas o multas buscan que actúes sin verificar.
+                La urgencia es una técnica de manipulación, no una razón válida.
+              </p>
+              <a class="card-link" href="#suplantacion">
+                Cómo funciona la suplantación
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </article>
+
+            <article class="learn-card">
+              <span class="learn-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"></use></svg></span>
+              <h3>El dominio no coincide</h3>
+              <p>
+                Un candado o un diseño idéntico no garantizan identidad. Revisa el dominio real,
+                el tramo que está justo antes de la primera barra de la dirección.
+              </p>
+              <a class="card-link" href="#dominios">
+                Ver ejemplos de dominios
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </article>
+
+            <article class="learn-card">
+              <span class="learn-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
+              <h3>Piden datos secretos</h3>
+              <p>
+                Usuarios, contraseñas, tokens y códigos de un solo uso son secretos.
+                Su solicitud por correo, chat o teléfono es una señal de alerta.
+              </p>
+              <a class="card-link" href="#credenciales">
+                Por qué nunca compartirlos
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Opciones de ayuda -->
+      <section class="help-section" aria-labelledby="titulo-ayuda">
+        <div class="container">
+          <div class="help-panel">
+            <div class="help-copy">
+              <span class="help-icon" aria-hidden="true"><svg class="icon"><use href="#i-help"></use></svg></span>
+              <div>
+                <h2 id="titulo-ayuda">¿Tienes dudas sobre este ejercicio?</h2>
+                <p>Consulta la guía educativa o abre una opción de ayuda. Este entorno no envía mensajes ni recopila datos.</p>
+              </div>
+            </div>
+            <div class="help-actions">
+              <button class="btn btn-outline" type="button" data-dialog="ayuda">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-help"></use></svg>
+                Centro de ayuda
+              </button>
+              <button class="btn btn-outline" type="button" data-dialog="seguridad">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"></use></svg>
+                Aviso de seguridad
+              </button>
+              <a class="btn btn-soft" href="#reporte">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-flag"></use></svg>
+                Guía de reporte
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ VISTA 2: CAPACITACIÓN ============================ -->
+    <section id="capacitacion" class="view view-education" data-view="capacitacion" aria-labelledby="titulo-capacitacion">
+      <div class="edu-hero">
+        <div class="container edu-hero-grid">
+          <div class="edu-hero-copy">
+            <p class="edu-kicker">
+              <svg class="icon icon-xs" aria-hidden="true"><use href="#i-alert"></use></svg>
+              Resultado del ejercicio
+            </p>
+            <h1 id="titulo-capacitacion" tabindex="-1">¡HAS PARTICIPADO EN UNA SIMULACIÓN DE PHISHING!</h1>
+            <p class="edu-lead">
+              La página que acabas de ver era una maqueta de capacitación. No era el portal oficial y
+              no capturó lo que escribiste: los campos estaban deshabilitados y no existe ningún
+              mecanismo de envío, almacenamiento o registro.
+            </p>
+            <div class="edu-actions">
+              <a class="btn btn-primary" href="#inicio">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                Volver a la simulación
+              </a>
+              <button class="btn btn-outline" type="button" id="printGuide">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-printer"></use></svg>
+                Imprimir o guardar en PDF
+              </button>
+            </div>
+          </div>
+          <div class="edu-hero-art" aria-hidden="true">
+            <img src="assets/images/phishing-hook.svg" width="520" height="380" alt="">
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="edu-stats" aria-label="Resumen de seguridad del ejercicio">
+            <div class="edu-stat">
+              <strong>0</strong>
+              <span>credenciales capturadas</span>
+            </div>
+            <div class="edu-stat">
+              <strong>0</strong>
+              <span>datos enviados o almacenados</span>
+            </div>
+            <div class="edu-stat">
+              <strong>0</strong>
+              <span>conexiones a servicios externos</span>
+            </div>
+            <div class="edu-stat edu-stat-accent">
+              <strong>1</strong>
+              <span>lección para aplicar hoy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container edu-layout">
+        <div class="edu-main">
+          <article class="edu-article" id="que-es">
+            <div class="article-head">
+              <span class="article-number">01</span>
+              <div>
+                <p class="article-kicker">Concepto</p>
+                <h2>¿Qué es el phishing?</h2>
+              </div>
+            </div>
+            <p>
+              El phishing es una técnica de ingeniería social con la que un atacante se hace pasar por
+              una persona, empresa o servicio de confianza para conseguir que la víctima realice una acción
+              riesgosa: entregar credenciales, descargar un archivo, aprobar una transferencia o habilitar
+              un acceso.
+            </p>
+            <div class="flow" aria-label="Cómo funciona un ataque de phishing">
+              <div class="flow-step">
+                <span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                <span class="flow-num">Paso 1</span>
+                <h3>Mensaje señuelo</h3>
+                <p>Un correo, SMS o mensaje simula una comunicación legítima y crea urgencia.</p>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></div>
+              <div class="flow-step">
+                <span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                <span class="flow-num">Paso 2</span>
+                <h3>Sitio falso</h3>
+                <p>El enlace conduce a una página muy parecida a la institucional, pero en otro dominio.</p>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></div>
+              <div class="flow-step">
+                <span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+                <span class="flow-num">Paso 3</span>
+                <h3>Datos entregados</h3>
+                <p>La víctima escribe sus credenciales y el atacante obtiene acceso a la cuenta.</p>
+              </div>
+            </div>
+            <div class="callout callout-info">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <p>
+                El phishing no siempre llega por correo. También se presenta por llamadas, mensajes
+                instantáneos, redes sociales o códigos QR. El canal cambia; la manipulación es la misma.
+              </p>
+            </div>
+          </article>
+
+          <article class="edu-article" id="suplantacion">
+            <div class="article-head">
+              <span class="article-number">02</span>
+              <div>
+                <p class="article-kicker">Suplantación</p>
+                <h2>Cómo se puede suplantar una página institucional</h2>
+              </div>
+            </div>
+            <p>
+              Un atacante puede copiar la distribución, los colores, el logotipo y hasta el mensaje de
+              bienvenida de un portal. Ese parecido visual no demuestra que el sitio sea legítimo.
+              La suplantación suele combinar varios elementos:
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span><strong>Dominio parecido:</strong> cambia una letra, agrega una palabra o usa un subdominio que incluye el nombre de la cooperativa.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span><strong>Certificado HTTPS:</strong> el candado solo indica que la conexión está cifrada, no que el responsable del sitio sea quien dice ser.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span><strong>Contenido copiado:</strong> logotipos, fotografías y textos reales se reutilizan para generar confianza.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span><strong>Urgencia y miedo:</strong> “su cuenta será bloqueada”, “confirme sus datos en 24 horas” o “transferencia pendiente”.</span>
+              </li>
+            </ul>
+            <p>
+              Por eso, antes de escribir una contraseña, la pregunta correcta no es “¿se ve igual?”,
+              sino <strong>“¿en qué dominio estoy realmente?”</strong>.
+            </p>
+          </article>
+
+          <article class="edu-article" id="dominios">
+            <div class="article-head">
+              <span class="article-number">03</span>
+              <div>
+                <p class="article-kicker">Verificación</p>
+                <h2>Cómo identificar dominios sospechosos</h2>
+              </div>
+            </div>
+            <p>
+              Lee la dirección de derecha a izquierda, sin dejarte impresionar por las palabras que
+              aparecen al inicio. El <strong>dominio registrable</strong> es la parte que realmente identifica
+              al propietario del sitio.
+            </p>
+
+            <div class="domain-anatomy" aria-label="Anatomía de una dirección web">
+              <div class="domain-line">
+                <span class="part part-protocol">https://</span><span class="part part-sub">csmtransaccional.</span><span class="part part-domain">cosmart.coop</span><span class="part part-path">/Administration.WebUI/...</span>
+              </div>
+              <ul class="domain-legend">
+                <li><span class="dot dot-protocol" aria-hidden="true"></span>Protocolo: no identifica a la institución.</li>
+                <li><span class="dot dot-sub" aria-hidden="true"></span>Subdominio: puede imitar la marca.</li>
+                <li><span class="dot dot-domain" aria-hidden="true"></span>Dominio base: aquí se confirma la identidad.</li>
+                <li><span class="dot dot-path" aria-hidden="true"></span>Ruta interna: viene después de la primera barra.</li>
+              </ul>
+            </div>
+
+            <h3>Ejemplos para comparar</h3>
+            <div class="domain-examples">
+              <div class="domain-example domain-safe">
+                <div class="domain-example-head">
+                  <code>csmtransaccional.cosmart.coop</code>
+                  <span class="domain-tag tag-safe">Referencia institucional</span>
+                </div>
+                <p>El dominio base es <strong>cosmart.coop</strong>. Es el dominio entregado como referencia del portal transaccional.</p>
+              </div>
+
+              <div class="domain-example domain-bad">
+                <div class="domain-example-head">
+                  <code>cosmart.coop.acceso.example</code>
+                  <span class="domain-tag tag-bad">Sospechoso</span>
+                </div>
+                <p>El dominio real es <strong>example</strong>. El nombre de la cooperativa aparece como subdominio para confundir.</p>
+              </div>
+
+              <div class="domain-example domain-bad">
+                <div class="domain-example-head">
+                  <code>csm-transaccional.example</code>
+                  <span class="domain-tag tag-bad">Sospechoso</span>
+                </div>
+                <p>Incluye las siglas de la cooperativa, pero el sitio pertenece a otro dominio registrable.</p>
+              </div>
+
+              <div class="domain-example domain-bad">
+                <div class="domain-example-head">
+                  <code>cosrnart.coop</code>
+                  <span class="domain-tag tag-bad">Sospechoso</span>
+                </div>
+                <p>Cambia una letra por otra visualmente parecida: es una variante de <em>typosquatting</em>.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-warning">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <p>
+                Los dominios con la terminación <code>.example</code> están reservados para ejemplos y
+                no son sitios reales. No abras enlaces sospechosos para “comprobar” si son falsos.
+              </p>
+            </div>
+
+            <h3>Regla práctica antes de ingresar</h3>
+            <ol class="plain-steps">
+              <li>Detente y observa la barra de direcciones, no el diseño de la página.</li>
+              <li>Identifica el dominio registrable (por ejemplo, <code>cosmart.coop</code>).</li>
+              <li>Comprueba que no haya letras cambiadas, guiones añadidos ni palabras extra antes del dominio.</li>
+              <li>Si llegaste por un enlace de correo, cierra la pestaña y entra escribiendo la dirección oficial o usando un marcador guardado.</li>
+            </ol>
+          </article>
+
+          <article class="edu-article" id="credenciales">
+            <div class="article-head">
+              <span class="article-number">04</span>
+              <div>
+                <p class="article-kicker">Protección</p>
+                <h2>Por qué nunca se deben compartir credenciales</h2>
+              </div>
+            </div>
+            <p>
+              Una contraseña compartida deja de ser un secreto. Si además se reutiliza en otros
+              servicios, un solo descuido puede comprometer varias cuentas y poner en riesgo
+              información de la cooperativa y de sus asociados.
+            </p>
+            <div class="reason-grid">
+              <div class="reason-card">
+                <span class="reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span>
+                <h3>Acceso directo</h3>
+                <p>Con usuario y contraseña, el atacante puede consultar información, mover fondos o cambiar configuraciones.</p>
+              </div>
+              <div class="reason-card">
+                <span class="reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                <h3>Reutilización</h3>
+                <p>Las contraseñas repetidas permiten escalar de un servicio comprometido a la banca o al correo institucional.</p>
+              </div>
+              <div class="reason-card">
+                <span class="reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+                <h3>Erosión de controles</h3>
+                <p>Compartir códigos de verificación puede anular la protección de doble factor incluso si existe.</p>
+              </div>
+              <div class="reason-card">
+                <span class="reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+                <h3>Impacto institucional</h3>
+                <p>Una cuenta comprometida puede servir de puerta de entrada a sistemas internos y afectar a terceros.</p>
+              </div>
+            </div>
+            <div class="callout callout-success">
+              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p>
+                <strong>Regla de oro:</strong> ninguna entidad legítima necesita conocer tu contraseña.
+                Usa contraseñas únicas, activa la verificación en dos pasos y nunca dictes un código
+                de seguridad a otra persona.
+              </p>
+            </div>
+          </article>
+
+          <article class="edu-article" id="reporte">
+            <div class="article-head">
+              <span class="article-number">05</span>
+              <div>
+                <p class="article-kicker">Respuesta</p>
+                <h2>Cómo reportar correos sospechosos</h2>
+              </div>
+            </div>
+            <p>
+              Reportar a tiempo permite bloquear campañas, proteger a otros funcionarios y activar
+              revisiones de seguridad. Sigue este orden:
+            </p>
+            <ol class="report-steps">
+              <li>
+                <span class="report-num" aria-hidden="true">1</span>
+                <div>
+                  <h3>No hagas clic ni respondas</h3>
+                  <p>No abras enlaces ni adjuntos, no respondas y no reenvíes el mensaje a compañeros para preguntar.</p>
+                </div>
+              </li>
+              <li>
+                <span class="report-num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Conserva la evidencia</h3>
+                  <p>Guarda una captura de pantalla del asunto, remitente, fecha y dominio del enlace. No copies contraseñas ni datos personales.</p>
+                </div>
+              </li>
+              <li>
+                <span class="report-num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Usa el canal oficial</h3>
+                  <p>Envía el reporte al área de Seguridad de la Información por el correo, mesa de ayuda o formulario interno definido por la Cooperativa. No uses direcciones que aparezcan en el propio correo sospechoso.</p>
+                </div>
+              </li>
+              <li>
+                <span class="report-num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Si hiciste clic, actúa rápido</h3>
+                  <p>Cambia la contraseña desde el sitio oficial, cierra sesiones activas, activa doble factor si aún no lo tienes y avisa de inmediato al área de seguridad.</p>
+                </div>
+              </li>
+              <li>
+                <span class="report-num" aria-hidden="true">5</span>
+                <div>
+                  <h3>Espera la confirmación</h3>
+                  <p>Sigue las indicaciones del equipo de seguridad y no elimines el mensaje hasta que te lo indiquen.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="callout callout-info">
+              <svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>
+              <p>
+                Reportar no es delatarse: es una acción de protección institucional. Cuanto antes se
+                conozca el intento, más rápido se puede contener.
+              </p>
+            </div>
+          </article>
+
+          <article class="edu-article" id="recomendaciones">
+            <div class="article-head">
+              <span class="article-number">06</span>
+              <div>
+                <p class="article-kicker">Buenas prácticas</p>
+                <h2>Recomendaciones prácticas para funcionarios</h2>
+              </div>
+            </div>
+            <ul class="practice-list">
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Entra por la dirección oficial.</strong> Usa un marcador o escribe la dirección; no confíes en enlaces recibidos por mensaje.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Verifica remitente y dominio.</strong> Una imagen corporativa o una firma elegante no prueban la procedencia.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Desconfía de la urgencia.</strong> Valida la solicitud por un canal distinto y oficial antes de actuar.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>No abras adjuntos inesperados.</strong> Menos aún si el mensaje pide habilitar macros o instalar software.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Usa contraseñas únicas y un gestor.</strong> No reutilices la clave del correo, la banca y los sistemas internos.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Activa doble factor.</strong> Prefiere aplicaciones de autenticación o llaves físicas; nunca compartas el código.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Bloquea la pantalla.</strong> Al alejarte del equipo, cierra sesión o bloquea el dispositivo.</div>
+              </li>
+              <li>
+                <span class="practice-check" aria-hidden="true"><svg class="icon icon-xs"><use href="#i-check"></use></svg></span>
+                <div><strong>Reporta y comparte el aprendizaje.</strong> Ayuda a que otros reconozcan el mismo intento sin reenviar el enlace.</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="edu-article quiz-article" id="ejercicio">
+            <div class="article-head">
+              <span class="article-number">07</span>
+              <div>
+                <p class="article-kicker">Autoevaluación</p>
+                <h2>Ejercicio rápido: ¿seguro o sospechoso?</h2>
+              </div>
+            </div>
+            <p>
+              Clasifica cada dirección. La actividad se ejecuta únicamente en la memoria de esta
+              página: no guarda respuestas ni envía resultados.
+            </p>
+
+            <div class="quiz-list" id="quiz">
+              <article class="quiz-item" data-correct="suspicious">
+                <div class="quiz-domain">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"></use></svg>
+                  <code>https://cosmart.coop.verificacion.example/login</code>
+                </div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" type="button" data-choice="safe">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+                    Parece seguro
+                  </button>
+                  <button class="quiz-opt" type="button" data-choice="suspicious">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                    Es sospechoso
+                  </button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+                <p class="quiz-explanation">
+                  El dominio registrable es <strong>example</strong>. “cosmart.coop” está usado como
+                  subdominio para simular legitimidad.
+                </p>
+              </article>
+
+              <article class="quiz-item" data-correct="safe">
+                <div class="quiz-domain">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"></use></svg>
+                  <code>https://csmtransaccional.cosmart.coop/Administration.WebUI/</code>
+                </div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" type="button" data-choice="safe">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+                    Parece seguro
+                  </button>
+                  <button class="quiz-opt" type="button" data-choice="suspicious">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                    Es sospechoso
+                  </button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+                <p class="quiz-explanation">
+                  El dominio base es <strong>cosmart.coop</strong> y la ruta interna aparece después de
+                  la primera barra. Coincide con la referencia institucional entregada.
+                </p>
+              </article>
+
+              <article class="quiz-item" data-correct="suspicious">
+                <div class="quiz-domain">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"></use></svg>
+                  <code>https://csm-transaccional.example/iniciar-sesion</code>
+                </div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" type="button" data-choice="safe">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+                    Parece seguro
+                  </button>
+                  <button class="quiz-opt" type="button" data-choice="suspicious">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                    Es sospechoso
+                  </button>
+                </div>
+                <p class="quiz-feedback" aria-live="polite"></p>
+                <p class="quiz-explanation">
+                  Aunque las siglas parecen correctas, el sitio pertenece a <strong>example</strong>,
+                  no al dominio institucional.
+                </p>
+              </article>
+            </div>
+
+            <div class="quiz-result" id="quizResult" role="status" aria-live="polite">
+              <span class="quiz-result-text">Aún no has respondido. Selecciona una opción en cada caso.</span>
+              <button class="btn btn-outline btn-sm" type="button" id="quizReset">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                Reiniciar ejercicio
+              </button>
+            </div>
+          </article>
+
+          <div class="edu-footer-cta">
+            <div>
+              <h2>La mejor defensa es verificar antes de actuar.</h2>
+              <p>Vuelve a recorrer la simulación y comparte esta guía con tu equipo.</p>
+            </div>
+            <div class="edu-footer-actions">
+              <a class="btn btn-primary" href="#inicio">Volver a la simulación</a>
+              <a class="btn btn-outline" href="#que-es">Releer la guía</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="edu-aside" aria-label="Recursos de la capacitación">
+          <div class="aside-card aside-rule">
+            <span class="aside-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+            <h2>Regla de oro</h2>
+            <p>
+              Ningún banco, cooperativa o área de sistemas te pedirá tu contraseña por correo,
+              llamada o mensaje. Si lo hacen, es un intento de engaño.
+            </p>
+          </div>
+
+          <nav class="aside-card" aria-labelledby="toc-title">
+            <h2 id="toc-title">Contenido de la guía</h2>
+            <ol class="toc-list">
+              <li><a href="#que-es">¿Qué es el phishing?</a></li>
+              <li><a href="#suplantacion">Suplantación de páginas</a></li>
+              <li><a href="#dominios">Dominios sospechosos</a></li>
+              <li><a href="#credenciales">Credenciales seguras</a></li>
+              <li><a href="#reporte">Cómo reportar</a></li>
+              <li><a href="#recomendaciones">Buenas prácticas</a></li>
+              <li><a href="#ejercicio">Autoevaluación</a></li>
+            </ol>
+          </nav>
+
+          <div class="aside-card aside-report">
+            <span class="aside-icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
+            <h2>Reportar no es delatarse</h2>
+            <p>
+              Informar un intento permite proteger a toda la institución. Utiliza el canal oficial
+              de Seguridad de la Información definido por la Cooperativa.
+            </p>
+            <button class="link-btn" type="button" data-dialog="contacto">
+              Ver canales de contacto
+              <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+
+          <div class="aside-card aside-help">
+            <h2>¿Necesitas orientación?</h2>
+            <p>Consulta las preguntas frecuentes de este entorno de capacitación.</p>
+            <button class="btn btn-soft btn-block" type="button" data-dialog="ayuda">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-help"></use></svg>
+              Abrir centro de ayuda
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/robin-shield.svg" width="42" height="42" alt="">
+        <div>
+          <p class="footer-name">ROBIN <b>CYBERLAB</b></p>
+          <p class="footer-sub">Laboratorio de Seguridad de la Información y Ciberseguridad</p>
+          <p class="footer-org">Cooperativa San Martín de Porres</p>
+        </div>
+      </div>
+
+      <div class="footer-purpose">
+        <h2>Finalidad</h2>
+        <p>Capacitación y concientización institucional en seguridad de la información.</p>
+        <p>Maqueta educativa independiente. No replica mecanismos de autenticación del portal oficial.</p>
+      </div>
+
+      <div class="footer-notice">
+        <p class="footer-notice-label">Aviso permanente</p>
+        <p class="footer-notice-text">ENTORNO DE SIMULACIÓN – NO ES EL PORTAL TRANSACCIONAL OFICIAL</p>
+        <p class="footer-security">
+          <svg class="icon icon-xs" aria-hidden="true"><use href="#i-lock"></use></svg>
+          No solicita, envía ni almacena credenciales.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Robin CyberLab · Uso educativo interno.</p>
+      <p>Sin cookies, sin analítica y sin conexiones externas.</p>
+      <button class="link-btn footer-help" type="button" data-dialog="ayuda">Ayuda</button>
+    </div>
+  </footer>
+
+  <!-- ============================ DIÁLOGOS INFORMATIVOS ============================ -->
+  <dialog class="info-dialog" id="dialog-ayuda" aria-labelledby="titulo-dialog-ayuda">
+    <div class="dialog-head">
+      <span class="dialog-icon" aria-hidden="true"><svg class="icon"><use href="#i-help"></use></svg></span>
+      <h2 id="titulo-dialog-ayuda">Centro de ayuda</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar ayuda">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>Esta es una simulación educativa. Puedes recorrer el simulador y abrir la guía sin ingresar ningún dato.</p>
+      <dl class="dialog-faq">
+        <dt>¿Los campos guardan lo que escribo?</dt>
+        <dd>No. No son campos de texto reales: son elementos visuales bloqueados. La página no usa almacenamiento local, cookies ni bases de datos.</dd>
+        <dt>¿Qué ocurre al pulsar “Ingresar (demostración)”?</dt>
+        <dd>Se abre la pantalla educativa con la explicación del ejercicio. No se envía ningún formulario ni se valida identidad.</dd>
+        <dt>¿Puedo volver al inicio?</dt>
+        <dd>Sí. Usa el enlace “Volver a la simulación” de la guía o el logotipo de Robin CyberLab.</dd>
+        <dt>¿Cómo reporto un correo real sospechoso?</dt>
+        <dd>Utiliza el canal oficial de Seguridad de la Información definido por la Cooperativa. No reenvíes el mensaje a compañeros ni uses direcciones incluidas en él.</dd>
+      </dl>
+    </div>
+    <div class="dialog-foot">
+      <a class="btn btn-primary btn-sm" href="#capacitacion">Ir a la capacitación</a>
+      <button class="btn btn-outline btn-sm" type="button" data-close-dialog>Cerrar</button>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="dialog-registro" aria-labelledby="titulo-dialog-registro">
+    <div class="dialog-head">
+      <span class="dialog-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"></use></svg></span>
+      <h2 id="titulo-dialog-registro">Registro fuera de alcance</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar aviso de registro">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        Esta maqueta no ofrece registro real. Los botones “Registro Persona” y “Registro Empresa”
+        existen solo para representar la distribución del portal de referencia.
+      </p>
+      <ul class="dialog-list">
+        <li>No se abre ningún formulario ni se solicitan datos personales.</li>
+        <li>No se crea ninguna cuenta ni se envía información a terceros.</li>
+        <li>Para un trámite real, acude al sitio oficial de la Cooperativa o a una agencia.</li>
+        <li>Nunca completes un registro desde un enlace recibido por correo o mensaje.</li>
+      </ul>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-primary btn-sm" type="button" data-close-dialog>Entendido</button>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="dialog-contacto" aria-labelledby="titulo-dialog-contacto">
+    <div class="dialog-head">
+      <span class="dialog-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+      <h2 id="titulo-dialog-contacto">Canales oficiales</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar canales de contacto">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        Robin CyberLab no recopila datos desde esta página. Para consultas reales sobre seguridad de
+        la información, utiliza los canales oficiales publicados por la Cooperativa San Martín de Porres.
+      </p>
+      <ul class="dialog-list">
+        <li>Reporta correos sospechosos al área de Seguridad de la Información por su canal interno oficial.</li>
+        <li>Para temas de banca, usa la aplicación o el portal oficial, no enlaces de mensajes.</li>
+        <li>Si ya entregaste credenciales, cambia la contraseña y avisa de inmediato.</li>
+      </ul>
+      <p class="dialog-note">
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-info"></use></svg>
+        Este entorno no envía correos, formularios, notificaciones ni mensajes.
+      </p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-primary btn-sm" type="button" data-close-dialog>Cerrar</button>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="dialog-seguridad" aria-labelledby="titulo-dialog-seguridad">
+    <div class="dialog-head">
+      <span class="dialog-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+      <h2 id="titulo-dialog-seguridad">Aviso de seguridad</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar aviso de seguridad">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        Esta página es una <strong>simulación de capacitación</strong>. No es el portal transaccional
+        oficial y no forma parte de ningún proceso de autenticación.
+      </p>
+      <ul class="dialog-list">
+        <li>Los campos de usuario y contraseña son elementos visuales deshabilitados.</li>
+        <li>No se implementan formularios, envíos, autenticación ni captura de teclas.</li>
+        <li>No se utilizan cookies, almacenamiento local, sesiones ni analítica.</li>
+        <li>No se realizan solicitudes a servidores externos.</li>
+        <li>Ningún dato introducido podría ser registrado porque no existe entrada de datos.</li>
+      </ul>
+      <p class="dialog-note">
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-alert"></use></svg>
+        Ante un correo sospechoso real: no hagas clic, conserva evidencia y reporta por el canal
+        oficial de Seguridad de la Información.
+      </p>
+    </div>
+    <div class="dialog-foot">
+      <a class="btn btn-primary btn-sm" href="#reporte">Ver guía de reporte</a>
+      <button class="btn btn-outline btn-sm" type="button" data-close-dialog>Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Sprite de iconos: SVG local, sin dependencias externas. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/>
+      </symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/>
+        <path d="m8.5 12 2.3 2.3 4.7-4.6"/>
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 3.6 2.8 20h18.4L12 3.6Z"/>
+        <path d="M12 9v4.4"/>
+        <path d="M12 17h.01"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2"/>
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+        <path d="M12 14.5v2.5"/>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="4"/>
+        <path d="m10.8 12.2 8.2-8.2"/>
+        <path d="m16 7 2.5 2.5"/>
+        <path d="m13.5 9.5 2 2"/>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M4.5 20c.8-3.5 3.7-5.5 7.5-5.5s6.7 2 7.5 5.5"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/>
+        <path d="M3 19.5c.6-3 2.8-4.7 6-4.7s5.4 1.7 6 4.7"/>
+        <path d="M16 5.2a3 3 0 0 1 0 5.6"/>
+        <path d="M18 15.2c1.7.6 2.8 2 3.2 4.3"/>
+      </symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24">
+        <rect x="2.5" y="6" width="19" height="12" rx="2"/>
+        <path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M19 9.5h.01M6 12.5h.01M9.5 12.5h.01M13 12.5h.01M16.5 12.5h.01M19 12.5h.01M7 15.5h10"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4.5 12h15"/>
+        <path d="m13.5 6 6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19.5 12h-15"/>
+        <path d="m10.5 6-6 6 6 6"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 10.5V17"/>
+        <path d="M12 7.5h.01"/>
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8v.5"/>
+        <path d="M12 17h.01"/>
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+        <path d="m3.5 7 8.5 6 8.5-6"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18"/>
+        <path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="m9.5 14.5 5-5"/>
+        <path d="M7.5 17.5 5.8 19.2a3.5 3.5 0 0 1-5-5l3.2-3.2a3.5 3.5 0 0 1 5 0"/>
+        <path d="m16.5 6.5 1.7-1.7a3.5 3.5 0 0 1 5 5l-3.2 3.2a3.5 3.5 0 0 1-5 0"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 6.5"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12"/>
+        <path d="m18 6-12 12"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5.5l3.5 2"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M5 21V4"/>
+        <path d="M5 4h12l-2.5 4L17 12H5"/>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="12.5" rx="2"/>
+        <path d="M8.5 20.5h7"/>
+        <path d="M12 16.5v4"/>
+      </symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24">
+        <path d="M7 9V3.5h10V9"/>
+        <rect x="3.5" y="9" width="17" height="7.5" rx="2"/>
+        <path d="M7 14h10v6.5H7z"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 5v5h-5"/>
+        <path d="M19 10a7.5 7.5 0 1 0 .4 5.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="js/simulation.js" defer></script>
+</body>
+</html>
